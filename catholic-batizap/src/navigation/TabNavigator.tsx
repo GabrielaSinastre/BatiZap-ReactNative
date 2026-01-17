@@ -1,25 +1,27 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { ChatsScreen } from '../screens/ChatScreen';
-import { StatusScreen } from '../screens/StatusScreen';
-import { CallsScreen } from '../screens/CallsScreen';
-
+import { useTheme } from 'styled-components/native';
+import { CallsScreen, ChatsScreen, StatusScreen } from '../screens';
 
 const Tab = createBottomTabNavigator();
 
 export const TabNavigator = () => {
+  const theme = useTheme();
+
   return (
     <Tab.Navigator
       initialRouteName="Chats"
       screenOptions={{
         tabBarStyle: {
-          backgroundColor: '#ffffff',
+          backgroundColor: theme.colors.background,
         },
-        tabBarActiveTintColor: '#34b7f1',
-        tabBarInactiveTintColor: '#8e8e8e',
+        tabBarActiveTintColor: theme.colors.primary,
+        tabBarInactiveTintColor: theme.colors.secondary,
+      
       }}
     >
+
       <Tab.Screen
         name="Chats"
         component={ChatsScreen}

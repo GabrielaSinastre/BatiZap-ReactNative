@@ -1,0 +1,1 @@
+export { createNavigationTheme } from './navigationThemeAdapter';
